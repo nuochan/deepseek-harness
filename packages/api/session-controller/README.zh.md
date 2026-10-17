@@ -124,6 +124,7 @@ GUI 模型选择要求确切提供方／模型对出现在可用目录中；不�
 - 文件引用补全使用共享 Agent lookup，因此可能恢复冷 Session；`skills/list` 目录是不激活 Agent 的 skill 元数据读取路径。
 - 受理/运行的展示记忆只存在于客户端内存，页面重载后即丢失。
 - 该记忆不在 tab 之间共享：同一会话可能在一个 tab 中已转正，在另一个 tab 中仍显示为 `New Session`。
+- 浏览器的 ICU 数据无法命名操作系统时区时，提示不携带 `clientTimeZone`；模型收到的是 Host 的时区不可用策略，而非请求本地时区。
 
 
 <a id="dev-note"></a>

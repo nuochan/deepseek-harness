@@ -12,13 +12,13 @@ describe('Session Controller browser time zone', () => {
     )
   })
 
-  it.each([undefined, ''])('fails loud when the runtime exposes no zone %#', (timeZone) => {
+  it.each([undefined, ''])('reports no zone when the runtime exposes none %#', (timeZone) => {
     const options = new Intl.DateTimeFormat().resolvedOptions()
     vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({
       ...options,
       timeZone: timeZone as string,
     })
 
-    expect(() => resolvedClientTimeZone()).toThrow('browser time zone is unavailable')
+    expect(resolvedClientTimeZone()).toBeUndefined()
   })
 })

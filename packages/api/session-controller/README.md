@@ -124,6 +124,7 @@ No direct effect; model requests remain owned by the Agent and LLM packages.
 - File-reference completion uses the shared Agent lookup and can resume a cold Session; the `skills/list` catalog is the non-activating alternative for skill metadata.
 - Accepted/running display memory lives only in Client memory and is lost on page reload.
 - That memory is not shared between tabs: one tab can show a converted row while another still shows `New Session` for the same Session.
+- A browser whose ICU data cannot name the OS time zone sends prompts without `clientTimeZone`; the model then receives the Host's unavailable-zone policy instead of a request-local zone.
 
 
 <a id="dev-note"></a>

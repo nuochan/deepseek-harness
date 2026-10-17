@@ -177,6 +177,24 @@ describe('SessionManager instances', () => {
     expect(session.getSnapshot().blank).toBe(false)
   })
 
+  it('sends the prompt without a browser zone when the runtime exposes none', async ({ mock, remote }) => {
+    const manager = makeManager(mock, remote)
+    onTestFinished(() => manager.dispose())
+    manager.handleSessionAdded(summary(S1, { blank: true }))
+    const options = new Intl.DateTimeFormat().resolvedOptions()
+    const resolved = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions')
+      .mockReturnValue({ ...options, timeZone: '' })
+    onTestFinished(() => {
+      resolved.mockRestore()
+    })
+    const session = manager.get(S1)
+    expect((await session.prompt([{ type: 'text', text: 'first' }], 'queue')).ok).toBe(true)
+
+    const [request] = remote.session.prompt.mock.calls.map(([request]) => request)
+    expect(request).toMatchObject({ sessionId: S1, mode: 'queue' })
+    expect(request).not.toHaveProperty('clientTimeZone')
+  })
+
   it('keeps a rejected first prompt blank across refresh and object replacement', async ({ mock, remote }) => {
     const manager = makeManager(mock, remote)
     onTestFinished(() => manager.dispose())

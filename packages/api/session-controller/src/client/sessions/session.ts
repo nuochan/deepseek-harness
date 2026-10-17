@@ -266,14 +266,15 @@ export class Session implements SessionFace {
     if (this.blankBit) this.firstPromptPendingTurn = true
     this.notifier.markDirty()
     let result: RemoteResult<{ accepted: true }>
+    const clientTimeZone = resolvedClientTimeZone()
+    const zoneField = clientTimeZone === undefined ? {} : { clientTimeZone }
     if (this.address === undefined) {
-      const clientTimeZone = resolvedClientTimeZone()
       result = await this.remote.session.prompt({
         requestId: requestId ?? randomUUID() as SessionRequestId,
         sessionId: this.sessionId,
         mode,
         content,
-        clientTimeZone,
+        ...zoneField,
       }, signal)
     } else if (content.some(part => part.type === 'file')) {
       result = {
@@ -295,7 +296,7 @@ export class Session implements SessionFace {
         mode: 'continuable',
         delivery: mode,
         content: routedContent,
-        clientTimeZone: resolvedClientTimeZone(),
+        ...zoneField,
       }, signal)
       result = routed.ok ? { ok: true, value: { accepted: true } } : routed
     }
